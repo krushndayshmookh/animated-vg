@@ -1,0 +1,24 @@
+# Same pattern as the other apps: traefik on websecure, no tls block.
+# Cloudflare Tunnel ends TLS and sends *.dayshmookh.work to traefik.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: animated-vg
+  namespace: animated-vg
+  labels:
+    app: animated-vg
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: vg.dayshmookh.work
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: animated-vg
+                port:
+                  number: 80

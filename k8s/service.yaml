@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: animated-vg
+  namespace: animated-vg
+spec:
+  selector:
+    app: animated-vg
+  ports:
+    - port: 80
+      targetPort: 8080

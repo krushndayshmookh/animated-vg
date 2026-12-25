@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+node_modules
+dist
+.quasar
+src-electron
+src-tauri
+e2e
+tests
+k8s
+scripts
+*.md
+Dockerfile
+.dockerignore
